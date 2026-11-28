@@ -253,11 +253,12 @@ final readonly class CacheFmpClient implements FmpClient
 	}
 
 	/**
+	 * @param positive-int|null $limit
 	 * @return iterable<int, SymbolChange>
 	 */
-	public function symbolChangeList(): iterable
+	public function symbolChangeList(?int $limit = null): iterable
 	{
-		return $this->cached(__FUNCTION__, fn () => $this->client->symbolChangeList());
+		return $this->cached(__FUNCTION__, fn () => $this->client->symbolChangeList($limit), $limit === null ? null : (string) $limit);
 	}
 
 	/**

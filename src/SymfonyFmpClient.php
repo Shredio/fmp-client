@@ -512,13 +512,15 @@ final readonly class SymfonyFmpClient implements FmpClient
 
 	/**
 	 * @see https://financialmodelingprep.com/stable/symbol-change
+	 * @param positive-int|null $limit
 	 * @return iterable<int, SymbolChange>
 	 */
-	public function symbolChangeList(): iterable
+	public function symbolChangeList(?int $limit = null): iterable
 	{
-		$url = $this->buildUrlWithoutApiKey('stable/symbol-change');
+		$query = $limit === null ? [] : ['limit' => $limit];
+		$url = $this->buildUrlWithoutApiKey('stable/symbol-change', $query);
 
-		foreach ($this->requestJson('stable/symbol-change') as $item) {
+		foreach ($this->requestJson('stable/symbol-change', $query) as $item) {
 			$object = $this->map(SymbolChange::class, new SymbolChangeMapper(), $item, $url);
 			if ($object !== null) {
 				yield $object;

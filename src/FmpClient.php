@@ -219,10 +219,13 @@ interface FmpClient
 	/**
 	 * Covers US-listed symbols, foreign listings appear only exceptionally.
 	 *
+	 * Without a limit FMP answers with its newest 100 changes; the whole list (from 1998) takes a limit above its size.
+	 *
 	 * @see https://financialmodelingprep.com/stable/symbol-change
+	 * @param positive-int|null $limit
 	 * @return iterable<int, SymbolChange>
 	 */
-	public function symbolChangeList(): iterable;
+	public function symbolChangeList(?int $limit = null): iterable;
 
 	/**
 	 * Available worldwide.
