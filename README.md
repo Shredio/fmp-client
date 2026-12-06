@@ -409,6 +409,11 @@ foreach ($fmpClient->earnings('AAPL', limit: 8) as $report) {
     echo "{$report->date}: actual {$report->epsActual}, estimated {$report->epsEstimated}\n";
 }
 
+// The same reports with the report time, the fiscal period they report and the confirmation flag
+foreach ($fmpClient->detailedEarnings('AAPL') as $report) {
+    echo "{$report->date} ({$report->time}): {$report->fiscalPeriod->value} {$report->fiscalYear}, period ending {$report->periodEnding}\n";
+}
+
 // The latest earning call transcript
 foreach ($fmpClient->earningCallTranscriptDates('AAPL') as $date) {
     $transcript = $fmpClient->earningCallTranscript('AAPL', $date->fiscalYear, $date->quarter);
@@ -643,6 +648,7 @@ echo "Metrics count: " . count($metrics) . "\n";
 - `economicCalendar(DateTimeImmutable $from, DateTimeImmutable $to, ?LoggerInterface $logger)` - Economic data releases calendar
 - `dividends(string $symbol)` - Company dividend history
 - `earnings(string $symbol, int|null $limit)` - Upcoming and historical earnings reports for a single symbol
+- `detailedEarnings(string $symbol, int|null $limit)` - Upcoming and historical earnings reports of a single symbol with report time (bmo/amc), period ending, fiscal period/year and confirmation flag
 - `earningsSurprisesBulk(int $year)` - Bulk reported and estimated earnings per share of a year
 - `splits(string $symbol)` - Company stock split history
 

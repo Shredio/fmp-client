@@ -1398,6 +1398,34 @@ Contains percentage growth of all cash flow statement items
 
 ---
 
+### `detailedEarnings()`
+
+**Purpose:** Retrieve the upcoming and historical earnings reports of a single company with the additional report-time fields exposed by passing `includeReportTimes=true` to the stable earnings endpoint, ordered from the newest to the oldest. Without a limit the whole history is returned (AAPL: 166 reports back to 1985-09-30 on 2026-12-06). Compared to `earnings()`, each item additionally carries the announcement `time` window, the `periodEnding` of the fiscal period being reported, the `fiscalPeriod` and `fiscalYear` being reported, and a `confirmed` flag.
+
+**Availability:** Worldwide
+
+**Parameters:**
+- `symbol` (string) - Ticker symbol
+- `limit` (int|null) - Maximum number of records, `null` returns the whole history
+
+**Return Values:** `iterable<DetailedEarningsCalendarItem>`
+- `symbol` - Ticker symbol
+- `date` - Report date
+- `epsActual` - Reported earnings per share, `null` for upcoming reports
+- `epsEstimated` - Estimated earnings per share, `null` when no estimate is available
+- `revenueActual` - Reported revenue, `null` for upcoming reports
+- `revenueEstimated` - Estimated revenue, `null` when no estimate is available
+- `time` - Announcement time window: `bmo` (before market open), `amc` (after market close), or `null` when unspecified
+- `periodEnding` - End date of the fiscal period being reported in `Y-m-d` format (nullable)
+- `fiscalPeriod` - Fiscal quarter being reported as a `Period` enum (`Q1`, `Q2`, `Q3`, `Q4`)
+- `fiscalYear` - Fiscal year being reported as an integer
+- `confirmed` - Whether the report date is confirmed
+- `lastUpdated` - Date the record was last updated
+
+**API endpoint:** `https://financialmodelingprep.com/stable/earnings?includeReportTimes=true`
+
+---
+
 ### `earningsSurprisesBulk()`
 
 **Purpose:** Bulk retrieval of the reported and estimated earnings per share of every earnings report dated in the given year, for all companies. Only reports that already took place are returned (51 225 rows for 2026 on 2026-10-13, 66 751 rows for 2025).

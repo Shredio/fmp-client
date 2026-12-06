@@ -379,6 +379,18 @@ interface FmpClient
 	public function earnings(string $symbol, ?int $limit = null): iterable;
 
 	/**
+	 * Returns the upcoming and historical earnings reports of a single symbol with the report time, the fiscal period
+	 * they report and whether their date is confirmed, ordered from the newest to the oldest.
+	 * Upcoming reports have null actual values. Without a limit the whole history is returned.
+	 * Available worldwide.
+	 *
+	 * @see https://financialmodelingprep.com/stable/earnings?includeReportTimes=true
+	 * @param int<1, 1000>|null $limit
+	 * @return iterable<int, DetailedEarningsCalendarItem>
+	 */
+	public function detailedEarnings(string $symbol, ?int $limit = null): iterable;
+
+	/**
 	 * Reported and estimated earnings per share of every earnings report dated in the given year.
 	 * Available worldwide.
 	 *

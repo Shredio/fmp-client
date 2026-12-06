@@ -856,6 +856,19 @@ final readonly class CacheFmpClient implements FmpClient
 	}
 
 	/**
+	 * @param int<1, 1000>|null $limit
+	 * @return iterable<int, DetailedEarningsCalendarItem>
+	 */
+	public function detailedEarnings(string $symbol, ?int $limit = null): iterable
+	{
+		return $this->cached(
+			__FUNCTION__,
+			fn () => $this->client->detailedEarnings($symbol, $limit),
+			sprintf('%s.%s', $symbol, $limit ?? 'all'),
+		);
+	}
+
+	/**
 	 * @return iterable<int, EarningsSurprise>
 	 */
 	public function earningsSurprisesBulk(int $year): iterable

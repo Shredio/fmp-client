@@ -914,6 +914,24 @@ final readonly class SymfonyFmpClient implements FmpClient
 	}
 
 	/**
+	 * @see https://financialmodelingprep.com/stable/earnings?includeReportTimes=true
+	 * @param int<1, 1000>|null $limit
+	 * @return iterable<int, DetailedEarningsCalendarItem>
+	 */
+	public function detailedEarnings(string $symbol, ?int $limit = null): iterable
+	{
+		$query = ['symbol' => $symbol, 'limit' => $limit, 'includeReportTimes' => 'true'];
+		$url = $this->buildUrlWithoutApiKey('stable/earnings', $query);
+
+		foreach ($this->requestJson('stable/earnings', $query) as $item) {
+			$object = $this->map(DetailedEarningsCalendarItem::class, new DetailedEarningsCalendarItemMapper(), $item, $url);
+			if ($object !== null) {
+				yield $object;
+			}
+		}
+	}
+
+	/**
 	 * @see https://financialmodelingprep.com/stable/earnings-surprises-bulk
 	 * @return iterable<int, EarningsSurprise>
 	 */
