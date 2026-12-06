@@ -633,9 +633,7 @@ final readonly class SymfonyFmpClient implements FmpClient
 			}
 		}
 
-		if ($part === 100) {
-			throw new LogicException('Reached maximum number of parts for company profile bulk request.');
-		}
+		throw new LogicException('Reached maximum number of parts for company profile bulk request.');
 	}
 
 	/**
@@ -2520,9 +2518,7 @@ final readonly class SymfonyFmpClient implements FmpClient
 			}
 		}
 
-		if ($part === 100) {
-			throw new LogicException('Reached maximum number of parts for ETF holdings bulk request.');
-		}
+		throw new LogicException('Reached maximum number of parts for ETF holdings bulk request.');
 	}
 
 	/**
