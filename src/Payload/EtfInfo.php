@@ -3,6 +3,7 @@
 namespace Shredio\FmpClient\Payload;
 
 use Shredio\FmpClient\TypeSchema\MoneyAmount;
+use Shredio\FmpClient\TypeSchema\WholeCount;
 use Shredio\TypeSchemaCompiler\Attribute\CompileObjectMapper;
 use Shredio\TypeSchemaCompiler\Attribute\CompilePropertyOptions;
 
@@ -40,6 +41,7 @@ final readonly class EtfInfo
 		public ?string $inceptionDate,
 		public ?float $nav,
 		public string $navCurrency,
+		#[CompilePropertyOptions(before: [WholeCount::class, 'fractionToNull'])]
 		public ?int $holdingsCount,
 		public bool $isActivelyTrading,
 		public string $updatedAt,

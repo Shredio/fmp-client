@@ -8,6 +8,7 @@ use PHPStan\PhpDocParser\Ast\Type\IdentifierTypeNode;
 use PHPStan\PhpDocParser\Ast\Type\TypeNode;
 use Shredio\FmpClient\Payload\EtfInfo;
 use Shredio\FmpClient\TypeSchema\MoneyAmount;
+use Shredio\FmpClient\TypeSchema\WholeCount;
 use Shredio\TypeSchema\Context\TypeContext;
 use Shredio\TypeSchema\Result\Failure;
 use Shredio\TypeSchema\Result\WithNotices;
@@ -44,7 +45,7 @@ final readonly class EtfInfoMapper extends Type
 			'inceptionDate' => $ts->nullable($ts->string()),
 			'nav' => $ts->nullable($ts->float()),
 			'navCurrency' => $ts->string(),
-			'holdingsCount' => $ts->nullable($ts->int()),
+			'holdingsCount' => $ts->before(WholeCount::fractionToNull(...), $ts->nullable($ts->int())),
 			'isActivelyTrading' => $ts->bool(),
 			'updatedAt' => $ts->string(),
 			'sectorsList' => $ts->list(new EtfSectorExposureMapper()),

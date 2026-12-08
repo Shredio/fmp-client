@@ -123,6 +123,19 @@ final class EtfTest extends TestCase
 		$this->assertCount(5, $info->sectorsList);
 	}
 
+	public function testEtfInfoWithFractionalHoldingsCount(): void
+	{
+		$client = $this->createClient(__DIR__ . '/fixtures/etf-info-sbhi.json');
+
+		$info = $client->etfInfo('SBHI.AX');
+
+		$this->assertNotNull($info);
+		// holdingsCount is 95.81 in the response: not a count, so it is dropped and the rest of the payload kept
+		$this->assertNull($info->holdingsCount);
+		$this->assertSame('AU0000477721', $info->isin);
+		$this->assertSame(48.54, $info->nav);
+	}
+
 	public function testEtfInfoOfSymbolThatIsNotAFund(): void
 	{
 		$client = $this->createClient(__DIR__ . '/fixtures/empty-response.json');
